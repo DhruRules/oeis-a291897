@@ -1,37 +1,53 @@
-version: "v0.4"
+version: v0.4
 project:
-  name: "Square divisibility of Euler polynomial numerators (OEIS A291897)"
+  name: "Carlitz’s prime-power congruence and cube divisibility in two Euler sequences"
   description: >-
-    For every positive integer n, the square of 2n−1 divides the reduced numerator
-    of the Euler polynomial of degree 2n−1 evaluated at n. This proves the
-    divisibility conjectured by Vladimir Shevelev in OEIS A291897.
+    Leonard Carlitz’s Theorem 1 (1954) determines a signed Euler number modulo an odd
+    prime power p^e when its index is a positive multiple of the totient of p^e.
+    The residue is zero for p congruent to 1 modulo 4 and two for p congruent to 3
+    modulo 4. We formalize this theorem by a finite alternating-sum argument.
+    For m = 2n−1 and n positive, the reduced numerator a(n) of the Euler polynomial
+    E_m(n) is always divisible by m², and is divisible by m³ exactly when m divides
+    the signed Euler number of index m−1. At odd primes m = p the latter holds
+    exactly when p is congruent to 1 modulo 4. These results prove the conjectures
+    recorded in OEIS A291897 and A292911.
   authors: ["DhruRules"]
   responsible_maintainers: ["DhruRules"]
   license: "Apache-2.0"
 classification:
-  arxiv: ["math.NT"]
-  msc2020: ["11B68"]
+  arxiv: [math.NT]
+  msc2020: [11B68]
 sources:
-  - title: "A291897. Numerator of E(2*n-1,n), where E(n,x) is the Euler polynomial"
+  - title: "A Note on Euler Numbers and Polynomials, Theorem 1 (1954)"
+    id: "https://doi.org/10.1017/S0027763000018043"
+    type: "paper"
+    authors: ["Leonard Carlitz"]
+    relationship: "formalizes"
+  - title: "OEIS A291897, numerator of the Euler polynomial E_(2n−1)(n)"
     id: "https://oeis.org/A291897"
-    type: "OEIS entry"
+    type: "other"
     relationship: "independently-proves"
     contributors:
       - name: "Vladimir Shevelev"
-        role: "problem proposer"
-  - title: "A Note on Euler Numbers and Polynomials"
-    id: "https://doi.org/10.1017/S0027763000018043"
-    authors: ["Leonard Carlitz"]
-    relationship: "background"
-  - title: "Bernoulli and Euler Polynomials, Definitions and Generating Functions"
+        role: "sequence author and conjecture proposer"
+  - title: "OEIS A292911, indices satisfying cube divisibility"
+    id: "https://oeis.org/A292911"
+    type: "other"
+    relationship: "independently-proves"
+    contributors:
+      - name: "Vladimir Shevelev"
+        role: "sequence author and conjecture proposer"
+      - name: "Peter J. C. Moses"
+        role: "identified the composite example at index 553"
+  - title: "NIST DLMF, Euler numbers and polynomials"
     id: "https://dlmf.nist.gov/24.2"
     relationship: "background"
 related_formalizations:
   - id: "https://github.com/DhruRules/open-math-agents/blob/f3eda614bdbbdd6724ab060a32efbcaf9fa130d8/proofs/oeis-a291897.lean"
     relationship: "adapts"
-    note: "The same contributors' initial proof, reorganized into standalone modules."
+    note: "The original square-divisibility proof by the same contributors."
 status:
-  scope: "The Lean theorem covers square divisibility for every positive index. The companion cube criterion is proved only in the accompanying mathematical note."
+  scope: "All four theorems in comparator.json are proved in Solution.lean. The Solution also checks Moses’s composite example at n = 553."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -40,26 +56,31 @@ automation:
     - method: "agent"
       models: ["GPT-6"]
       framework: "Codex"
-      tool_setup: "Lean 4, Mathlib tactics and exact rational computations in Python."
-      cost:
-        wall_time: "Not tracked."
-        spend_usd: "not tracked"
-        hardware: "Local Windows machine and hosted model inference."
-      prompting_notes: "The maintainer asked Codex to identify a feasible open problem and attempt a proof."
-  spend_usd: "not tracked"
-  notes: "Codex derived the argument, wrote the Lean proof and checked its axiom dependencies."
+      tool_setup: "Lean 4, Mathlib and independent exact or modular arithmetic checks."
+      prompting_notes: "The maintainer asked Codex to solve the OEIS conjecture and formalize the cube criterion, Carlitz’s congruence and the odd-prime classification."
+  notes: "Codex developed the mathematical argument, wrote the proofs, checked them, and prepared the source account."
 fidelity:
-  divergences: "The Euler polynomial is represented by its classical finite centered expansion. The generating-function derivation identifying it with the OEIS polynomial appears in the accompanying note."
+  divergences: "The Euler numbers use the integer recurrence for sech. The Euler polynomial uses Carlitz’s centered expansion (1.5). The README gives the generating-function identification with the OEIS polynomial."
 review:
   status: "self-assessed"
   reviewers: []
-  notes: "The formalization was checked locally. Independent exact rational calculations reproduced all 215 published reduced numerators."
+  notes: "The proofs were checked locally with Lean. The square result also has independent exact arithmetic checks against the 215 published A291897 numerators."
 alignment:
   namespace: "Shevelev"
   statements:
-    - source: "Square-divisibility conjecture in OEIS A291897."
+    - source: "Carlitz, Theorem 1, equation (1.3)."
+      lean: "Shevelev.carlitz_prime_power"
+      module: "Solution"
+      status: "proved"
+    - source: "Cube-divisibility criterion derived from Carlitz’s centered expansion (1.5)."
+      lean: "Shevelev.cube_dvd_numerator_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Shevelev’s prime inclusion conjecture in A292911 and its converse for odd primes."
+      lean: "Shevelev.prime_cube_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Shevelev’s square-divisibility conjecture in A291897."
       lean: "Shevelev.square_dvd_numerator"
       module: "Solution"
       status: "proved"
-      note: "The statement uses the signed numerator in lowest terms at each positive natural index."
-acknowledgements: "Vladimir Shevelev posed the conjecture. The project uses Lean and Mathlib."

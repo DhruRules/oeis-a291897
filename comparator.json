@@ -1,7 +1,12 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["Shevelev.square_dvd_numerator"],
+  "theorem_names": [
+    "Shevelev.carlitz_prime_power",
+    "Shevelev.cube_dvd_numerator_iff",
+    "Shevelev.prime_cube_iff",
+    "Shevelev.square_dvd_numerator"
+  ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true
