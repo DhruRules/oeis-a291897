@@ -9,17 +9,21 @@ public import Mathlib.Data.Rat.Lemmas
 public import Mathlib.RingTheory.Coprime.Lemmas
 public import Mathlib.Tactic.Positivity
 
-public section
+@[expose] public section
+
+noncomputable section
 
 namespace Shevelev
 
+/-- Signed Euler number of even index `2*k`, from the product of cosh and sech. -/
+def evenEuler (k : ℕ) : ℤ :=
+  Nat.strongRecOn (motive := fun _ => ℤ) k fun r prev =>
+    if r = 0 then 1
+    else -∑ i : Fin r, ((2 * r).choose (2 * i.val) : ℤ) * prev i.val i.isLt
+
 /-- The signed Euler numbers, starting `1, 0, -1, 0, 5, 0, -61`. -/
 def secant (m : ℕ) : ℤ :=
-  if m % 2 = 1 then 0
-  else if m = 0 then 1
-  else -∑ i : Fin m, (m.choose i.val : ℤ) * secant i.val
-termination_by m
-decreasing_by exact Fin.isLt _
+  if m % 2 = 1 then 0 else evenEuler (m / 2)
 
 /-- `centeredEuler m x` is `2^m * E_m((x+1)/2)` at integer `x`. -/
 def centeredEuler (m : ℕ) (x : ℤ) : ℤ :=
