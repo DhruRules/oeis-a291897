@@ -11,8 +11,8 @@ project:
     the signed Euler number of index m−1. At odd primes m = p the latter holds
     exactly when p is congruent to 1 modulo 4. These results prove the conjectures
     recorded in OEIS A291897 and A292911.
-  authors: ["DhruRules"]
-  responsible_maintainers: ["DhruRules"]
+  authors: ["Dhruvik Patel"]
+  responsible_maintainers: ["Dhruvik Patel"]
   license: "Apache-2.0"
 classification:
   arxiv: [math.NT]
